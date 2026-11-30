@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=微信通知桥
+Name[en]=WeChat Notify Bridge
+Comment=微信托盘闪烁时同时发送系统通知（含全屏自绘横幅）
+Comment[en]=Mirror WeChat tray blinking to desktop notifications
+Exec=/usr/bin/wechat-notify
+Icon=wechat
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+X-Deepin-Vendor=user-custom

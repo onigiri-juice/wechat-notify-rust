@@ -1,0 +1,52 @@
+[package]
+name = "wechat-notify"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "把微信托盘闪烁镜像成系统通知（含 X11 全屏自绘横幅）"
+license = "MIT"
+readme = "README.md"
+keywords = ["wechat", "notification", "statusnotifieritem", "deepin"]
+categories = ["desktop"]
+
+[[bin]]
+name = "wechat-notify"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+async-channel = "2"
+clap = { version = "4", features = ["derive"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+gdk-pixbuf = "0.18"
+glib = "0.18"
+gtk = "0.18"
+libc = "0.2"
+md-5 = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "time", "sync", "macros"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+x11rb = "0.13"
+zbus = { version = "5.19", default-features = false, features = ["tokio"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+
+[package.metadata.deb]
+name = "wechat-notify"
+maintainer = "wechat-tray-notify contributors <wechat-notify@localhost>"
+section = "utils"
+priority = "optional"
+extended-description = "监听微信（Linux 原生版）托盘图标的闪烁，把「未读开始 / 未读结束」镜像为系统通知；X11 会话下活动窗口全屏时额外显示一条自绘横幅。"
+depends = "libgtk-3-0 | libgtk-3-0t64"
+assets = [
+    ["target/release/wechat-notify", "usr/bin/wechat-notify", "755"],
+    # 登录自启（系统级 XDG autostart，对所有用户生效）
+    ["packaging/wechat-notify.desktop", "etc/xdg/autostart/wechat-notify.desktop", "644"],
+    ["README.md", "usr/share/doc/wechat-notify/README.md", "644"],
+    ["实现计划.md", "usr/share/doc/wechat-notify/实现计划.md", "644"],
+]
